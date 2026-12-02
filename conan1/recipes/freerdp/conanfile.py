@@ -10,7 +10,8 @@ class FreerdpConan(ConanFile):
     url = 'https://github.com/Devolutions/FreeRDP.git'
     description = 'FreeRDP is a free remote desktop protocol client'
     settings = 'os', 'arch', 'distro', 'build_type'
-    branch = 'devolutions-rdp-3.33.1'
+    branch = 'devolutions-rdp-3.34.1'
+    commit = 'e9c60bd6a41a68caa77bb45f1b6cb1735b29ef2b'
     python_requires = "shared/1.0.0@devolutions/stable"
     python_requires_extend = "shared.UtilsBase"
 
@@ -53,8 +54,8 @@ class FreerdpConan(ConanFile):
         else:
             self.output.info('Cloning repo: %s dest: %s branch: %s' % (self.url, folder, self.branch))
             git = tools.Git(folder=folder)
-            git.clone(self.url)
-            git.checkout(self.branch)
+            git.clone(self.url, branch=self.branch)
+            git.checkout(self.commit)
             self.output.info("Current commit: %s" % (git.get_commit()))
 
         with open(os.path.join(folder, "CMakeLists.txt"), 'a') as file:
