@@ -14,7 +14,8 @@ class FreerdpConan(ConanFile):
     url = "https://github.com/Devolutions/FreeRDP.git"
     description = "FreeRDP is a free remote desktop protocol client"
     settings = "os", "arch", "build_type"
-    branch = "devolutions-rdp-3.33.1"
+    branch = "devolutions-rdp-3.34.1"
+    commit = "e9c60bd6a41a68caa77bb45f1b6cb1735b29ef2b"
     python_requires = "shared/1.0.0@devolutions/stable"
     python_requires_extend = "shared.UtilsBase"
 
@@ -57,9 +58,10 @@ class FreerdpConan(ConanFile):
             shutil.copytree(sources_path, os.path.join(self.source_folder, self.name))
         else:
             self.output.info(f"Cloning repo: {self.url} dest: {folder} branch: {self.branch}")
-            git = Git(self)
-            git.clone(url=self.url, target=folder, args=["--branch", self.branch])
-            self.output.info(f"Current commit: {Git(self, folder=folder).get_commit()}")
+            Git(self).clone(url=self.url, target=folder, args=["--branch", self.branch])
+            git = Git(self, folder=folder)
+            git.checkout(self.commit)
+            self.output.info(f"Current commit: {git.get_commit()}")
 
         replace_in_file(
             self,
