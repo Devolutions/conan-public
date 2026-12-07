@@ -14,7 +14,8 @@ This repository contains the [Conan](https://conan.io/) build recipes for Devolu
 Avoid using an unqualified `conan` command in this repository. Use `conan1` for existing recipes and `conan2` for migrated recipes.
 
 The FreeRDP and WinPR recipes keep the Conan package version at `3.0.0`
-and pin the same Devolutions FreeRDP source commit in both Conan versions.
+and use the tip of the configured Devolutions FreeRDP branch when fetching
+sources from Git.
 
 The FreeRDP and WinPR recipes disable the optional systemd/journald logging backend
 with `WITH_SYSTEMD=OFF`, so Linux consumers do not need to link `libsystemd` for
