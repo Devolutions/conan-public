@@ -14,7 +14,6 @@ class WinprConan(ConanFile):
     description = "FreeRDP is a free remote desktop protocol client"
     settings = "os", "arch", "build_type"
     branch = "devolutions-rdp-3.34.2"
-    commit = "41d58b19ca14b2ac886f31fde6165525094cb278"
     python_requires = "shared/1.0.0@devolutions/stable"
     python_requires_extend = "shared.UtilsBase"
 
@@ -50,7 +49,6 @@ class WinprConan(ConanFile):
             self.output.info(f"Cloning repo: {self.url} dest: {folder} branch: {self.branch}")
             Git(self).clone(url=self.url, target=folder, args=["--branch", self.branch])
             git = Git(self, folder=folder)
-            git.checkout(self.commit)
             self.output.info(f"Current commit: {git.get_commit()}")
 
         replace_in_file(
