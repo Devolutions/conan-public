@@ -14,8 +14,8 @@ class FreerdpConan(ConanFile):
     url = "https://github.com/Devolutions/FreeRDP.git"
     description = "FreeRDP is a free remote desktop protocol client"
     settings = "os", "arch", "build_type"
-    branch = "devolutions-rdp-3.34.1"
-    commit = "e9c60bd6a41a68caa77bb45f1b6cb1735b29ef2b"
+    branch = "devolutions-rdp-3.34.2"
+    commit = "41d58b19ca14b2ac886f31fde6165525094cb278"
     python_requires = "shared/1.0.0@devolutions/stable"
     python_requires_extend = "shared.UtilsBase"
 
