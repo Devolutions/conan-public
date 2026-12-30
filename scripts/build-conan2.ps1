@@ -43,7 +43,7 @@ function Get-DefaultPackageList {
     )
 
     $BasePackagesEarly = @("zlib", "cjson", "libpng", "libjpeg", "libcbor", "mbedtls", "libressl")
-    $BasePackagesLate = @("winpr", "freerdp", "pcre2")
+    $BasePackagesLate = @("winpr", "freerdp")
 
     $Packages = @("cbake", "shared")
 

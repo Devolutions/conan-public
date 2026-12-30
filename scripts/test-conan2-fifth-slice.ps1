@@ -2,7 +2,7 @@
 
 [CmdletBinding()]
 param(
-    [string[]] $PackageName = @("pcre2", "libvpx", "wxsqlite3"),
+    [string[]] $PackageName = @("libvpx", "wxsqlite3"),
     [string] $HostProfile = "default",
     [string] $BuildProfile = "default",
     [switch] $NoBuildMissing
