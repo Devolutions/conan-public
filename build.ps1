@@ -114,8 +114,7 @@ function Invoke-TlkBuild {
 
     $BasePackagesLate = @(
         'winpr',
-        'freerdp',
-        'pcre2'
+        'freerdp'
     )
 
     $TargetPackages = @()

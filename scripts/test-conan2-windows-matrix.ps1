@@ -32,7 +32,6 @@ $FullPackages = @(
     "libfido2",
     "winpr",
     "freerdp",
-    "pcre2",
     "libvpx",
     "wxsqlite3"
 )

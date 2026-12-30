@@ -2,7 +2,7 @@
 
 [CmdletBinding()]
 param(
-    [string[]] $PackageName = @("pcre2", "libvpx", "wxsqlite3"),
+    [string[]] $PackageName = @("libvpx", "wxsqlite3"),
     [string] $ProfileName = "windows-x86_64",
     [switch] $ContinueOnError
 )
